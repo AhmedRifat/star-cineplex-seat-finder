@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Star Cineplex Seat Finder",
+  "version": "1.4.1",
+  "description": "Find seats together at Star Cineplex, review the price and approve checkout.",
+  "permissions": ["scripting", "storage", "notifications"],
+  "host_permissions": ["https://starcineplex.com/*"],
+  "background": { "service_worker": "launch.js" },
+  "action": { "default_title": "Open Star Cineplex Seat Finder", "default_icon": "icon.png" },
+  "icons": { "128": "icon.png" }
+}

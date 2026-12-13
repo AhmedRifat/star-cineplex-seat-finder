@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Star Cineplex Seat Finder</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icon.png" width="42" height="42" alt="">
+      <div><h1>Star Cineplex Seat Finder</h1><p>Find seats together and approve checkout.</p></div>
+    </header>
+
+    <form id="preferences">
+      <fieldset id="filters">
+        <label>Branch<select id="branch" required><option value="">Select a branch</option></select></label>
+        <div class="movie-field">
+          <label>Movie<select id="movie-picker" required><option value="">Select a movie</option><option value="custom">Enter a movie title…</option></select></label>
+          <button id="refresh-schedule" type="button" disabled>Refresh schedule</button>
+        </div>
+        <label id="custom-movie" hidden>Movie title<input id="movie" type="text" maxlength="100" required disabled></label>
+        <label>Show date<select id="show-date"><option value="">Any posted date</option><option value="custom">Choose a date…</option></select></label>
+        <label id="custom-show-date" hidden>Specific date<input id="show-date-input" type="date" required disabled></label>
+        <div class="time-range" role="group" aria-labelledby="time-range-label">
+          <p id="time-range-label" class="meta">Showtime · Bangladesh time</p>
+          <div id="time-presets" class="time-presets">
+            <label><input type="radio" name="time-preset" value="any" checked><span>Any time</span></label>
+            <label><input type="radio" name="time-preset" value="morning"><span>Before noon</span></label>
+            <label><input type="radio" name="time-preset" value="afternoon"><span>Noon–5 PM</span></label>
+            <label><input type="radio" name="time-preset" value="evening"><span>5 PM onward</span></label>
+            <label><input type="radio" name="time-preset" value="custom"><span>Custom</span></label>
+          </div>
+          <div id="custom-time" class="time-fields" hidden>
+            <label>Earliest start<input id="start-time" type="text" placeholder="e.g. 6 PM" maxlength="16" disabled></label>
+            <label>Latest start<input id="end-time" type="text" placeholder="e.g. 8:30 PM" maxlength="16" disabled></label>
+          </div>
+        </div>
+        <div class="fields">
+          <label>Seats together<input id="quantity" type="number" value="2" min="1" max="10" required></label>
+          <label>Group budget (৳)<input id="budget" type="number" min="1" step="0.01" placeholder="e.g. 1,600" required></label>
+          <label>Rank by<select id="order"><option value="balanced">Best balance</option><option value="center">Closest to center</option><option value="price">Lowest price</option></select></label>
+        </div>
+        <label class="check"><input id="centerOnly" type="checkbox"> Center seats only</label>
+      </fieldset>
+      <div class="actions">
+        <button id="scan" type="submit" class="primary">Check seats</button>
+        <button id="watch" type="button">Watch for seats</button>
+      </div>
+    </form>
+
+    <p id="status" role="status" aria-live="polite">Choose a branch to see its movies.</p>
+    <section id="results" aria-label="Seat matches" hidden></section>
+  </main>
+
+  <dialog id="approval" aria-labelledby="approval-title">
+    <form method="dialog">
+      <h2 id="approval-title">Approve checkout?</h2>
+      <div id="approval-details"></div>
+      <figure class="seat-map">
+        <figcaption class="seat-key">
+          <span><i class="seat-tile recommended" aria-hidden="true"></i> Recommended</span>
+          <span><i class="seat-tile available" aria-hidden="true"></i> Available</span>
+          <span><i class="seat-tile unavailable" aria-hidden="true"></i> Unavailable</span>
+        </figcaption>
+        <div class="seat-map-scroll" role="region" aria-label="Seat map preview" tabindex="0">
+          <div id="seat-map-grid" class="seat-map-grid" role="img"></div>
+        </div>
+      </figure>
+      <p class="muted">Approval selects these seats on Star Cineplex and starts checkout. Review any fees and pay on the cinema’s site.</p>
+      <div class="actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="approve" class="primary">Approve and select seats</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
